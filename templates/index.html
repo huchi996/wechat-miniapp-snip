@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WeChat Mini-Program Snip</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="header">
+  <div style="display:flex;align-items:center">
+    <h1>WeChat Mini-Program Snip</h1>
+    <span class="subtitle">mitmproxy + Flask</span>
+  </div>
+  <div class="status-bar">
+    <span id="badge-proxy" class="badge badge-red"></span>
+    <span id="badge-cert" class="badge badge-red"></span>
+    <span id="badge-admin" class="badge badge-yellow"></span>
+    <span id="badge-count" class="badge badge-green">0</span>
+    <button class="btn-lang" id="btn-lang" onclick="toggleLang()">EN</button>
+  </div>
+</div>
+
+<div class="toolbar">
+  <button id="btn-start" class="btn btn-success" onclick="doStart()"></button>
+  <button id="btn-stop" class="btn btn-danger" onclick="doStop()" disabled></button>
+  <button id="btn-cert" class="btn btn-secondary" onclick="doCert()"></button>
+  <button id="btn-clear" class="btn btn-secondary" onclick="doClear()"></button>
+  <button id="btn-export" class="btn btn-secondary" onclick="doExport()"></button>
+  <div class="filters">
+    <select id="filter-method" onchange="loadEntries()">
+      <option value="" id="opt-all-methods"></option>
+      <option value="GET">GET</option>
+      <option value="POST">POST</option>
+      <option value="PUT">PUT</option>
+      <option value="DELETE">DELETE</option>
+    </select>
+    <select id="filter-domain" onchange="loadEntries()">
+      <option value="" id="opt-all-domains"></option>
+    </select>
+    <input id="filter-search" oninput="debounceSearch()">
+  </div>
+</div>
+
+<div class="stats-row">
+  <span id="stat-info"></span>
+</div>
+
+<div class="content">
+  <div class="list-panel" id="list-panel">
+    <div id="entries-list"></div>
+    <div class="pagination">
+      <button class="btn btn-secondary" onclick="prevPage()" id="btn-prev"></button>
+      <span class="info" id="page-info">-</span>
+      <button class="btn btn-secondary" onclick="nextPage()" id="btn-next"></button>
+    </div>
+  </div>
+  <div class="detail-panel" id="detail-panel">
+    <div class="empty-state" id="empty-detail"></div>
+    <div id="detail-content" style="display:none"></div>
+  </div>
+</div>
+
+<script src="/static/js/i18n.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
